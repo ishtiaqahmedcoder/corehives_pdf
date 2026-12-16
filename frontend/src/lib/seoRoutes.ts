@@ -12,12 +12,11 @@ import en from '@/i18n/locales/en.json'
 
 export const SITE_URL: string = (
   ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL as string | undefined) ??
-  'https://corehives.com'
+  'https://pdfhives.com'
 ).replace(/\/$/, '')
 
 export const SITE_NAME = 'PDFHives'
-export const COMPANY = 'CoreHives'
-export const CONTACT_EMAIL = 'hello@corehives.com'
+export const CONTACT_EMAIL = 'info@pdfhives.com'
 export const OG_IMAGE = `${SITE_URL}/og-image.png`
 
 export type RouteKind = 'home' | 'tool' | 'imageTool' | 'hub' | 'page' | 'developer' | 'private'
@@ -249,8 +248,8 @@ function buildRoutes(): SeoRoute[] {
       path: '/about',
       kind: 'page',
       name: 'About',
-      title: `About ${SITE_NAME} | Free PDF Tools by ${COMPANY}`,
-      description: `${SITE_NAME} is a free, ad-supported home for everyday PDF and image tools, built by ${COMPANY}. Learn how we handle your files and why the tools stay free.`,
+      title: `About ${SITE_NAME} | Free PDF and Image Tools`,
+      description: `${SITE_NAME} is a free, ad-supported home for everyday PDF and image tools. Learn how we handle your files and why the tools stay free.`,
       priority: 0.5,
       changefreq: 'yearly',
     },
@@ -342,11 +341,10 @@ export function organizationSchema(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: COMPANY,
-    url: 'https://corehives.com',
-    logo: `${SITE_URL}/favicon.svg`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/icon-512.png`,
     email: CONTACT_EMAIL,
-    brand: { '@type': 'Brand', name: SITE_NAME },
   }
 }
 

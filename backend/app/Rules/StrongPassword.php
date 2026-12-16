@@ -15,7 +15,7 @@ class StrongPassword implements ValidationRule
     private const COMMON = [
         'password', 'password1', 'password123', 'passw0rd', 'qwerty', 'qwerty123', 'qwertyuiop', 'abc123', 'abcd1234',
         'letmein', 'welcome', 'welcome1', 'admin', 'admin123', 'iloveyou', 'monkey', 'dragon', 'football', 'baseball',
-        'sunshine', 'princess', 'trustno1', 'changeme', 'master', 'login', 'hello123', 'pdfhives', 'corehives',
+        'sunshine', 'princess', 'trustno1', 'changeme', 'master', 'login', 'hello123', 'pdfhives',
     ];
 
     public function validate(string $attribute, mixed $value, Closure $fail): void

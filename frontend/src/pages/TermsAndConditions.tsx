@@ -5,7 +5,7 @@ export function TermsAndConditions() {
     <ContentPage title="Terms & Conditions" subtitle="Last updated August 2026">
       <ContentSection title="The service">
         <p>
-          PDFHives is a free set of PDF and image tools provided by CoreHives. We aim to keep
+          PDFHives is a free set of PDF and image tools provided by PDFHives. We aim to keep
           every tool free, with no signup and no watermark. Fair-use limits (file size and
           requests per hour) apply to keep the service usable for everyone.
         </p>
@@ -29,7 +29,7 @@ export function TermsAndConditions() {
 
       <ContentSection title="Limitation of liability">
         <p>
-          CoreHives is not liable for any loss or damage arising from your use of the service,
+          PDFHives is not liable for any loss or damage arising from your use of the service,
           to the fullest extent permitted by law.
         </p>
       </ContentSection>

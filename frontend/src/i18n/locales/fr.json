@@ -269,16 +269,16 @@
     "statusExpired": "Ce fichier a expiré"
   },
   "footer": {
-    "tagline": "Outils PDF gratuits, sans inscription, sans filigrane. Un produit CoreHives.",
+    "tagline": "Outils PDF et image gratuits, sans inscription, sans filigrane.",
     "tools": "Outils",
     "legal": "Mentions légales",
     "company": "Entreprise",
     "allTools": "Tous les outils →",
-    "copyright": "© {{year}} CoreHives. Outils PDF gratuits, aucune inscription requise.",
+    "copyright": "© {{year}} PDFHives. Outils PDF gratuits, aucune inscription requise.",
     "privacyPolicy": "Politique de confidentialité",
     "terms": "Conditions générales",
     "cookies": "Politique de cookies",
-    "about": "À propos de CoreHives",
+    "about": "À propos de PDFHives",
     "contact": "Contact",
     "blog": "Blog",
     "language": "Langue"

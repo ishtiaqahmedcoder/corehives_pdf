@@ -29,7 +29,7 @@ Stack: **Laravel 11 (API backend)** + **React (Vite + TypeScript SPA)**. Fully f
 ## 2. Folder Structure
 
 ```
-corehives-pdf/
+pdfhives/
 ├── backend/                              # Laravel app
 │   ├── app/
 │   │   ├── Console/Commands/

@@ -269,16 +269,16 @@
     "statusExpired": "انتهت صلاحية هذا الملف"
   },
   "footer": {
-    "tagline": "أدوات PDF مجانية، بدون تسجيل، بدون علامة مائية. منتج من CoreHives.",
+    "tagline": "أدوات PDF والصور مجانية، بدون تسجيل، بدون علامة مائية.",
     "tools": "الأدوات",
     "legal": "قانوني",
     "company": "الشركة",
     "allTools": "← جميع الأدوات",
-    "copyright": "© {{year}} CoreHives. أدوات PDF مجانية، لا حاجة للتسجيل.",
+    "copyright": "© {{year}} PDFHives. أدوات PDF مجانية، لا حاجة للتسجيل.",
     "privacyPolicy": "سياسة الخصوصية",
     "terms": "الشروط والأحكام",
     "cookies": "سياسة ملفات تعريف الارتباط",
-    "about": "عن CoreHives",
+    "about": "عن PDFHives",
     "contact": "اتصل بنا",
     "blog": "المدونة",
     "language": "اللغة"

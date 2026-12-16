@@ -4,7 +4,7 @@
 
 **Free PDF and image tools. No signup, no watermark. Files auto-delete after one hour.**
 
-A product by **CoreHives**. Built with Laravel and React.
+Built with Laravel and React.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777bb4)
@@ -124,8 +124,8 @@ Tools whose binary is missing simply fail with a friendly message. The rest of t
 ### 1. Clone
 
 ```bash
-git clone https://github.com/ishtiaqahmedcoder/corehives_pdf.git
-cd corehives_pdf
+git clone <your-repository-url> pdfhives
+cd pdfhives
 ```
 
 ### 2. Backend
@@ -166,7 +166,7 @@ APP_URL=http://localhost:8000
 FRONTEND_URL=http://localhost:5173
 
 DB_CONNECTION=mysql
-DB_DATABASE=corehives_pdf
+DB_DATABASE=pdfhives
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -352,4 +352,4 @@ PDFHives is MIT licensed, but it uses and ships third-party components under the
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 CoreHives.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 PDFHives.

@@ -274,16 +274,16 @@
     "statusExpired": "This file has expired"
   },
   "footer": {
-    "tagline": "Free PDF tools, no signup, no watermark. A CoreHives product.",
+    "tagline": "Free PDF and image tools, no signup, no watermark.",
     "tools": "Tools",
     "legal": "Legal",
     "company": "Company",
     "allTools": "All tools →",
-    "copyright": "© {{year}} CoreHives. Free PDF tools, no signup required.",
+    "copyright": "© {{year}} PDFHives. Free PDF tools, no signup required.",
     "privacyPolicy": "Privacy Policy",
     "terms": "Terms & Conditions",
     "cookies": "Cookie Policy",
-    "about": "About CoreHives",
+    "about": "About PDFHives",
     "contact": "Contact",
     "blog": "Blog",
     "language": "Language"

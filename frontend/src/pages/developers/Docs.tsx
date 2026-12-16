@@ -6,7 +6,7 @@ import { ApiTester } from '@/components/developers/ApiTester'
 import { PromoBanner } from '@/components/PromoBanner'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
-const TESTER_KEY_STORAGE = 'corehives-api-tester-key'
+const TESTER_KEY_STORAGE = 'pdfhives-api-tester-key'
 
 const GUIDE_LINKS = [
   { id: 'authentication', label: 'Authentication' },
@@ -91,7 +91,7 @@ function exampleValue(field: { placeholder?: string; default?: string; choices?:
 }
 
 function buildExampleCurl(schema: ApiToolSchema): string {
-  const lines = [`curl -X POST https://corehives.com/api${schema.path} \\`, `  -H "Authorization: Bearer pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx" \\`]
+  const lines = [`curl -X POST https://pdfhives.com/api${schema.path} \\`, `  -H "Authorization: Bearer pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx" \\`]
 
   schema.fileFields.forEach((field) => {
     const ext = field.accept.split(',')[0].replace('.', '')
@@ -219,7 +219,7 @@ export function DeveloperDocs() {
             you write any code.
           </p>
           <p className="mt-3 text-[15px]" style={{ color: 'var(--text)' }}>
-            Base URL: <code className="rounded bg-[var(--bg-soft)] px-1.5 py-0.5 font-mono">https://corehives.com/api</code>
+            Base URL: <code className="rounded bg-[var(--bg-soft)] px-1.5 py-0.5 font-mono">https://pdfhives.com/api</code>
           </p>
         </motion.div>
 
@@ -274,7 +274,7 @@ export function DeveloperDocs() {
   "status": "completed",
   "progress": 100,
   "error_message": null,
-  "download_url": "https://corehives.com/api/jobs/0199f1a2-.../download?...",
+  "download_url": "https://pdfhives.com/api/jobs/0199f1a2-.../download?...",
   "expires_at": "2026-08-19T15:04:00.000000Z"
 }`}</CodeBlock>
           <p>

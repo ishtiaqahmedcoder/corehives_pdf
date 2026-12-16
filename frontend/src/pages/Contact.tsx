@@ -22,11 +22,11 @@ export function Contact() {
         </p>
 
         <a
-          href="mailto:hello@corehives.com"
+          href="mailto:info@pdfhives.com"
           className="mt-6 inline-flex items-center justify-center rounded-xl px-6 py-3 font-medium text-white"
           style={{ background: 'var(--accent)' }}
         >
-          hello@corehives.com
+          info@pdfhives.com
         </a>
 
         <p className="mt-4 text-xs opacity-50">We typically reply within 1-2 business days.</p>

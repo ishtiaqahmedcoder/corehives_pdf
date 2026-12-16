@@ -269,16 +269,16 @@
     "statusExpired": "Este archivo ha caducado"
   },
   "footer": {
-    "tagline": "Herramientas PDF gratuitas, sin registro, sin marca de agua. Un producto de CoreHives.",
+    "tagline": "Herramientas PDF e imagen gratuitas, sin registro, sin marca de agua.",
     "tools": "Herramientas",
     "legal": "Legal",
     "company": "Empresa",
     "allTools": "Todas las herramientas →",
-    "copyright": "© {{year}} CoreHives. Herramientas PDF gratuitas, sin necesidad de registro.",
+    "copyright": "© {{year}} PDFHives. Herramientas PDF gratuitas, sin necesidad de registro.",
     "privacyPolicy": "Política de privacidad",
     "terms": "Términos y condiciones",
     "cookies": "Política de cookies",
-    "about": "Sobre CoreHives",
+    "about": "Sobre PDFHives",
     "contact": "Contacto",
     "blog": "Blog",
     "language": "Idioma"

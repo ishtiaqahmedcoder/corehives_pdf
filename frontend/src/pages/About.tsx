@@ -22,7 +22,7 @@ const VALUES = [
 ]
 
 export function About() {
-  usePageMeta('About Us', 'PDFHives is a free, ad-supported home for everyday PDF and image tools, built by CoreHives.')
+  usePageMeta('About Us', 'PDFHives is a free, ad-supported home for everyday PDF and image tools, built to stay free and respect your files.')
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -31,12 +31,7 @@ export function About() {
           About PDFHives
         </h1>
         <p className="mt-3 opacity-70">
-          PDFHives is a free, ad-supported home for everyday PDF and image tools, built by{' '}
-          <a href="https://corehives.com" target="_blank" rel="noreferrer" className="underline" style={{ color: 'var(--accent)' }}>
-            CoreHives
-          </a>
-          , a small software company that believes everyday tools shouldn't cost money or your
-          data.
+          PDFHives is a free, ad-supported home for everyday PDF and image tools. We believe everyday tools shouldn't cost money or your data.
         </p>
       </motion.div>
 

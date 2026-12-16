@@ -40,19 +40,19 @@ const FEATURE_CARDS = [
 ]
 
 const CODE_EXAMPLES: Record<string, string> = {
-  cURL: `curl -X POST https://corehives.com/api/v1/tools/compress \\
+  cURL: `curl -X POST https://pdfhives.com/api/v1/tools/compress \\
   -H "Authorization: Bearer pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx" \\
   -F "files[]=@document.pdf"
 
 # => { "job_id": "0199f1a2-..." }
 
-curl https://corehives.com/api/v1/jobs/0199f1a2-... \\
+curl https://pdfhives.com/api/v1/jobs/0199f1a2-... \\
   -H "Authorization: Bearer pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx"
 
 # => { "status": "completed", "download_url": "https://..." }`,
 
   PHP: `// Submit the file.
-$ch = curl_init('https://corehives.com/api/v1/tools/compress');
+$ch = curl_init('https://pdfhives.com/api/v1/tools/compress');
 curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HTTPHEADER, [
@@ -73,7 +73,7 @@ import fs from 'fs'
 const form = new FormData()
 form.append('files[]', fs.createReadStream('document.pdf'))
 
-const res = await fetch('https://corehives.com/api/v1/tools/compress', {
+const res = await fetch('https://pdfhives.com/api/v1/tools/compress', {
   method: 'POST',
   headers: { Authorization: 'Bearer pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx' },
   body: form,
@@ -90,14 +90,14 @@ using var form = new MultipartFormDataContent();
 form.Add(new StreamContent(File.OpenRead("document.pdf")), "files[]", "document.pdf");
 
 var response = await client.PostAsync(
-    "https://corehives.com/api/v1/tools/compress", form);
+    "https://pdfhives.com/api/v1/tools/compress", form);
 var json = await response.Content.ReadAsStringAsync();`,
 
   Ruby: `# Submit the file.
 require 'net/http'
 require 'net/http/post/multipart'
 
-uri = URI('https://corehives.com/api/v1/tools/compress')
+uri = URI('https://pdfhives.com/api/v1/tools/compress')
 req = Net::HTTP::Post::Multipart.new uri.path,
   'files[]' => UploadIO.new(File.open('document.pdf'), 'application/pdf', 'document.pdf')
 req['Authorization'] = 'Bearer pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx'

@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export const TOKEN_STORAGE_KEY = 'corehives-dev-token'
+export const TOKEN_STORAGE_KEY = 'pdfhives-dev-token'
 
 export const developerApi = axios.create({ baseURL: '/api' })
 

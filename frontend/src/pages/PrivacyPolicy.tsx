@@ -43,8 +43,8 @@ export function PrivacyPolicy() {
       <ContentSection title="Contact">
         <p>
           Questions about this policy? Reach us at{' '}
-          <a href="mailto:privacy@corehives.com" className="underline" style={{ color: 'var(--accent)' }}>
-            privacy@corehives.com
+          <a href="mailto:info@pdfhives.com" className="underline" style={{ color: 'var(--accent)' }}>
+            info@pdfhives.com
           </a>
           .
         </p>

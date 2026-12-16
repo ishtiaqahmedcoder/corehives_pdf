@@ -30,7 +30,6 @@ interface RouteLike {
 interface SeoModule {
   SITE_URL: string
   SITE_NAME: string
-  COMPANY: string
   CONTACT_EMAIL: string
   OG_IMAGE: string
   SEO_ROUTES: RouteLike[]
@@ -212,7 +211,7 @@ function seoPrerender(): Plugin {
         const llms = [
           `# ${SITE_NAME}`,
           '',
-          `> ${SITE_NAME} is a free online toolkit of 35+ PDF and image tools by ${seo.COMPANY}. No signup, no watermark, and every uploaded file is permanently deleted one hour after processing. A REST API exposes every tool to developers.`,
+          `> ${SITE_NAME} is a free online toolkit of 35+ PDF and image tools No signup, no watermark, and every uploaded file is permanently deleted one hour after processing. A REST API exposes every tool to developers.`,
           '',
           '## PDF tools',
           ...toolRoutes.map(line),
@@ -255,7 +254,7 @@ function seoPrerender(): Plugin {
           `> ${home?.description}`,
           '',
           '## Key facts',
-          `- Publisher: ${seo.COMPANY} (${seo.CONTACT_EMAIL}).`,
+          `- Contact: ${seo.CONTACT_EMAIL}.`,
           '- Price: free. No signup, no watermark. The site is funded by advertising.',
           '- Limits: up to 20 accepted uploads per hour per visitor and 50 MB per file.',
           '- Privacy: files are sent over an encrypted connection and permanently deleted one hour after processing. They are never read, sold or shared.',
