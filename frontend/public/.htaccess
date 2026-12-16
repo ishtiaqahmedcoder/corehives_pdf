@@ -1,0 +1,31 @@
+# Apache: serve prerendered pages and fall back to the app shell for everything else.
+# Add your /api proxy rule above this block if Laravel is served from the same host.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect /index.html and trailing slashes to the clean URL
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # Real files and directories (prerendered /merge/index.html, assets, sitemap.xml ...)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else is a client-side route (dashboard, unknown URLs)
+  RewriteRule ^ /app.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(js|css|woff2|png|svg|avif|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "(sitemap\.xml|robots\.txt|llms(-full)?\.txt)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

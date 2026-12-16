@@ -49,6 +49,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->api(append: [\App\Http\Middleware\NoIndexApi::class]);
+
         $middleware->alias([
             'apikey' => \App\Http\Middleware\ApiKeyAuth::class,
             'upload.throttle' => \App\Http\Middleware\ThrottleSuccessfulUploads::class,

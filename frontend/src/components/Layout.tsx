@@ -6,6 +6,8 @@ import { PdfToolsMenu } from '@/components/PdfToolsMenu'
 import { ImageToolsMenu } from '@/components/ImageToolsMenu'
 import { Footer } from '@/components/Footer'
 import { Logo } from '@/components/Logo'
+import { RouteSeo } from '@/components/RouteSeo'
+import { ToolSeoContent } from '@/components/ToolSeoContent'
 import { APP_NAME } from '@/lib/brand'
 
 function useTheme() {
@@ -70,6 +72,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col">
+      <RouteSeo />
       <header className="sticky top-0 z-40 border-b backdrop-blur" style={{ borderColor: 'var(--border)', background: 'color-mix(in srgb, var(--bg) 85%, transparent)' }}>
         <div className="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-3.5 lg:px-10">
           <Link to="/" className="flex items-center gap-2.5 font-semibold" style={{ color: 'var(--text-h)' }}>
@@ -153,6 +156,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="w-full min-w-0 flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
         <BackButton />
         {children}
+        <ToolSeoContent />
       </main>
 
       <Footer />
