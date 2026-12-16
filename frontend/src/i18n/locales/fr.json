@@ -15,34 +15,195 @@
   },
   "home": {
     "title": "Tous les outils PDF dont vous avez besoin. Gratuit. Pour toujours.",
-    "subtitle": "Pas d'inscription, pas de filigrane, pas de limite de pages. Choisissez un outil et lancez-vous."
+    "subtitle": "Pas d'inscription, pas de filigrane, pas de limite de pages. Choisissez un outil et lancez-vous.",
+    "moreTitle": "Plus sur PDFHives",
+    "moreSubtitle": "PDFHives ne se limite pas aux PDF. Une boîte à outils d'images complète et une API pour développeurs sont à ses côtés.",
+    "discoveryImage": {
+      "title": "Outils d'image",
+      "description": "Compressez, redimensionnez, faites pivoter, convertissez, filigranez et modifiez vos images gratuitement."
+    },
+    "discoveryApi": {
+      "title": "API développeurs",
+      "description": "Chaque outil du site sous forme d'API REST, avec tableau de bord, clés et webhooks."
+    },
+    "promo": {
+      "eyebrow": "Créez avec PDFHives",
+      "title": "Chaque outil de cette page, sous forme d'API REST",
+      "body": "Automatisez la fusion, la conversion, la compression et plus encore dans votre produit avec une clé API gratuite. Aucune carte bancaire requise pour commencer.",
+      "cta": "Obtenir votre clé API"
+    },
+    "howTitle": "Comment ça marche",
+    "howSubtitle": "Trois étapes, sans courbe d'apprentissage. Chaque outil de PDFHives suit le même parcours simple.",
+    "steps": [
+      {
+        "title": "Importez votre fichier",
+        "body": "Glissez-déposez un PDF ou une image, ou cliquez pour parcourir. Rien ne quitte votre appareil tant que vous n'avez pas choisi un outil."
+      },
+      {
+        "title": "Choisissez un outil",
+        "body": "Parmi plus de 35 outils PDF et image, réglez les options nécessaires, comme une plage de pages ou un mot de passe."
+      },
+      {
+        "title": "Téléchargez le résultat",
+        "body": "Votre fichier est prêt en quelques secondes. Téléchargez-le une fois, l'original est supprimé automatiquement une heure plus tard."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Plus de 35 outils",
+        "body": "Outils PDF et image au même endroit"
+      },
+      {
+        "label": "Gratuit à l'usage",
+        "body": "Sans inscription, sans filigrane, jusqu'à 20 envois par heure"
+      },
+      {
+        "label": "Suppression en 1 heure",
+        "body": "Chaque fichier est effacé définitivement après traitement"
+      }
+    ],
+    "faqTitle": "Questions fréquentes",
+    "faqSubtitle": "Tout ce qu'il faut savoir avant de commencer.",
+    "faq": [
+      {
+        "q": "PDFHives est-il vraiment gratuit ?",
+        "a": "Oui. Tous les outils PDF et image de PDFHives sont entièrement gratuits, sans inscription, sans filigrane et sans limite cachée au-delà d'un usage raisonnable. Le site est financé par la publicité, pas par vos paiements."
+      },
+      {
+        "q": "Dois-je créer un compte ?",
+        "a": "Non. Chaque outil fonctionne immédiatement sans inscription. Un compte n'est nécessaire que si vous voulez utiliser l'API développeurs pour intégrer les outils à votre produit."
+      },
+      {
+        "q": "Que deviennent les fichiers que j'envoie ?",
+        "a": "Vos fichiers sont traités pour exécuter l'outil choisi, puis supprimés automatiquement et définitivement de nos serveurs une heure plus tard. Nous ne lisons, ne vendons ni ne partageons jamais leur contenu."
+      },
+      {
+        "q": "Y a-t-il une limite au nombre de fichiers traités ?",
+        "a": "Chaque visiteur peut effectuer jusqu'à 20 envois par heure, avec des fichiers de 50 Mo maximum. Ces limites d'usage raisonnable gardent le service rapide pour tous."
+      },
+      {
+        "q": "Puis-je utiliser ces outils sur mon téléphone ?",
+        "a": "Oui. Chaque outil fonctionne dans tout navigateur moderne sur ordinateur, tablette ou mobile, sans application à installer."
+      },
+      {
+        "q": "Puis-je utiliser les outils PDFHives dans ma propre application ?",
+        "a": "Oui. L'API développeurs expose chaque outil sous forme de point d'accès REST avec offre gratuite, clés API, quotas et webhooks, pour intégrer le traitement des PDF et des images directement à votre produit."
+      },
+      {
+        "q": "Mon fichier est-il en sécurité pendant le traitement ?",
+        "a": "Oui. Les envois passent par une connexion chiffrée et sont traités dans une tâche isolée, jamais consultés manuellement, partagés ni utilisés pour entraîner quoi que ce soit. Le fichier est supprimé définitivement une heure après le traitement."
+      },
+      {
+        "q": "Puis-je traiter plusieurs fichiers à la fois ?",
+        "a": "Oui. Des outils comme Fusionner et JPG vers PDF acceptent plusieurs fichiers d'un coup, et le Traitement par lots permet d'appliquer la même opération, comme compresser, pivoter ou filigraner, à 20 fichiers maximum en une seule requête."
+      },
+      {
+        "q": "Quelles langues PDFHives prend-il en charge ?",
+        "a": "L'interface complète est disponible en anglais, ourdou, hindi, arabe, espagnol et français. Changez de langue à tout moment depuis le sélecteur du pied de page."
+      }
+    ]
   },
   "tools": {
-    "merge": { "label": "Fusionner PDF", "description": "Combinez des PDF dans l'ordre de votre choix" },
-    "split": { "label": "Diviser PDF", "description": "Divisez un PDF en fichiers séparés" },
-    "remove-pages": { "label": "Supprimer des pages", "description": "Supprimez les pages dont vous n'avez pas besoin" },
-    "extract-pages": { "label": "Extraire des pages", "description": "Extrayez des pages spécifiques vers un nouveau PDF" },
-    "organize": { "label": "Organiser le PDF", "description": "Glissez pour réorganiser, faire pivoter ou supprimer des pages" },
-    "rotate": { "label": "Faire pivoter le PDF", "description": "Corrigez les pages penchées ou inversées" },
-    "compress": { "label": "Compresser le PDF", "description": "Réduisez la taille du fichier tout en gardant la qualité" },
-    "ocr": { "label": "OCR PDF", "description": "Rendez les PDF scannés consultables par recherche" },
-    "jpg-to-pdf": { "label": "JPG en PDF", "description": "Transformez des images en PDF" },
-    "pdf-to-word": { "label": "PDF en Word", "description": "Convertissez en .docx modifiable" },
-    "pdf-to-ppt": { "label": "PDF en PowerPoint", "description": "Convertissez en .pptx modifiable" },
-    "pdf-to-excel": { "label": "PDF en Excel", "description": "Extrayez les tableaux vers un tableur" },
-    "word-to-pdf": { "label": "Word en PDF", "description": "Convertissez .docx en PDF" },
-    "ppt-to-pdf": { "label": "PowerPoint en PDF", "description": "Convertissez .pptx en PDF" },
-    "excel-to-pdf": { "label": "Excel en PDF", "description": "Convertissez .xlsx en PDF" },
-    "watermark": { "label": "Ajouter un filigrane", "description": "Apposez un texte ou un logo sur chaque page" },
-    "page-numbers": { "label": "Ajouter des numéros de page", "description": "Numérotez les pages automatiquement" },
-    "edit": { "label": "Modifier le PDF", "description": "Ajoutez du texte, des formes et des annotations" },
-    "crop": { "label": "Rogner le PDF", "description": "Rognez les marges et les bords de page" },
-    "sign": { "label": "Signer le PDF", "description": "Dessinez ou importez votre signature" },
-    "protect": { "label": "Protéger le PDF", "description": "Ajoutez un mot de passe à un PDF" },
-    "unlock": { "label": "Déverrouiller le PDF", "description": "Supprimez le mot de passe d'un PDF" },
-    "batch": { "label": "Traitement par lots", "description": "Exécutez n'importe quel outil sur plusieurs fichiers à la fois. Gratuit, sans limite" },
-    "privacy": { "label": "Confidentialité à suppression automatique", "description": "Chaque fichier est effacé 1 heure après le traitement" },
-    "urdu": { "label": "Support ourdou / hindi", "description": "Interface complète dans votre langue, pas seulement en anglais" }
+    "merge": {
+      "label": "Fusionner PDF",
+      "description": "Combinez des PDF dans l'ordre de votre choix"
+    },
+    "split": {
+      "label": "Diviser PDF",
+      "description": "Divisez un PDF en fichiers séparés"
+    },
+    "remove-pages": {
+      "label": "Supprimer des pages",
+      "description": "Supprimez les pages dont vous n'avez pas besoin"
+    },
+    "extract-pages": {
+      "label": "Extraire des pages",
+      "description": "Extrayez des pages spécifiques vers un nouveau PDF"
+    },
+    "organize": {
+      "label": "Organiser le PDF",
+      "description": "Glissez pour réorganiser, faire pivoter ou supprimer des pages"
+    },
+    "rotate": {
+      "label": "Faire pivoter le PDF",
+      "description": "Corrigez les pages penchées ou inversées"
+    },
+    "compress": {
+      "label": "Compresser le PDF",
+      "description": "Réduisez la taille du fichier tout en gardant la qualité"
+    },
+    "ocr": {
+      "label": "OCR PDF",
+      "description": "Rendez les PDF scannés consultables par recherche"
+    },
+    "jpg-to-pdf": {
+      "label": "JPG en PDF",
+      "description": "Transformez des images en PDF"
+    },
+    "pdf-to-word": {
+      "label": "PDF en Word",
+      "description": "Convertissez en .docx modifiable"
+    },
+    "pdf-to-ppt": {
+      "label": "PDF en PowerPoint",
+      "description": "Convertissez en .pptx modifiable"
+    },
+    "pdf-to-excel": {
+      "label": "PDF en Excel",
+      "description": "Extrayez les tableaux vers un tableur"
+    },
+    "word-to-pdf": {
+      "label": "Word en PDF",
+      "description": "Convertissez .docx en PDF"
+    },
+    "ppt-to-pdf": {
+      "label": "PowerPoint en PDF",
+      "description": "Convertissez .pptx en PDF"
+    },
+    "excel-to-pdf": {
+      "label": "Excel en PDF",
+      "description": "Convertissez .xlsx en PDF"
+    },
+    "watermark": {
+      "label": "Ajouter un filigrane",
+      "description": "Apposez un texte ou un logo sur chaque page"
+    },
+    "page-numbers": {
+      "label": "Ajouter des numéros de page",
+      "description": "Numérotez les pages automatiquement"
+    },
+    "edit": {
+      "label": "Modifier le PDF",
+      "description": "Ajoutez du texte, des formes et des annotations"
+    },
+    "crop": {
+      "label": "Rogner le PDF",
+      "description": "Rognez les marges et les bords de page"
+    },
+    "sign": {
+      "label": "Signer le PDF",
+      "description": "Dessinez ou importez votre signature"
+    },
+    "protect": {
+      "label": "Protéger le PDF",
+      "description": "Ajoutez un mot de passe à un PDF"
+    },
+    "unlock": {
+      "label": "Déverrouiller le PDF",
+      "description": "Supprimez le mot de passe d'un PDF"
+    },
+    "batch": {
+      "label": "Traitement par lots",
+      "description": "Exécutez n'importe quel outil sur plusieurs fichiers à la fois. Gratuit, sans limite"
+    },
+    "privacy": {
+      "label": "Confidentialité à suppression automatique",
+      "description": "Chaque fichier est effacé 1 heure après le traitement"
+    },
+    "urdu": {
+      "label": "Support ourdou / hindi",
+      "description": "Interface complète dans votre langue, pas seulement en anglais"
+    }
   },
   "common": {
     "soon": "Bientôt disponible",
@@ -83,7 +244,12 @@
     "rotate270": "90° dans le sens antihoraire",
     "cropMarginsLabel": "Marges à rogner (mm)",
     "cropHelper": "Laissez un champ vide ou à 0 pour ne pas modifier ce côté.",
-    "crop": { "top": "Haut", "right": "Droite", "bottom": "Bas", "left": "Gauche" },
+    "crop": {
+      "top": "Haut",
+      "right": "Droite",
+      "bottom": "Bas",
+      "left": "Gauche"
+    },
     "signaturePad": "Dessinez votre signature",
     "clear": "Effacer",
     "signHere": "Signez ici",
@@ -95,7 +261,12 @@
     "addTextFirst": "Ajoutez au moins un élément de texte.",
     "clickToAddText": "Cliquez n'importe où sur la page pour ajouter du texte",
     "clickToRemoveText": "Cliquez pour supprimer",
-    "selectToolLabel": "Choisissez un outil à appliquer"
+    "selectToolLabel": "Choisissez un outil à appliquer",
+    "dragDropImages": "Glissez-déposez des images, ou cliquez pour parcourir",
+    "dropHereImages": "Déposez vos images ici",
+    "dragDropFiles": "Glissez-déposez des fichiers, ou cliquez pour parcourir",
+    "dropHereFiles": "Déposez vos fichiers ici",
+    "statusExpired": "Ce fichier a expiré"
   },
   "footer": {
     "tagline": "Outils PDF gratuits, sans inscription, sans filigrane. Un produit CoreHives.",

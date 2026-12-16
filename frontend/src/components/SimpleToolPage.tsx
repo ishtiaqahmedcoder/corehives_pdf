@@ -7,6 +7,7 @@ import { AdSlot } from '@/components/AdSlot'
 import { useJobStatus } from '@/hooks/useJobStatus'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { uploadToolFiles } from '@/lib/api'
+import { apiErrorMessage } from '@/lib/errors'
 
 interface SimpleToolPageProps {
   tool: string
@@ -61,8 +62,8 @@ export function SimpleToolPage({
     try {
       const id = await uploadToolFiles(tool, files, options)
       setJobId(id)
-    } catch {
-      setError(t('common.uploadFailed'))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('common.uploadFailed')))
     } finally {
       setSubmitting(false)
     }

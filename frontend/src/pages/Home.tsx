@@ -10,77 +10,28 @@ import { Faq, type FaqItem } from '@/components/Faq'
 import { PromoBanner } from '@/components/PromoBanner'
 import { CATEGORIES, CATEGORY_LABELS, toolsByCategory } from '@/lib/tools'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { APP_NAME } from '@/lib/brand'
 
 const DISCOVERY_CARDS = [
-  {
-    to: '/images',
-    icon: Image,
-    color: 'fuchsia' as ToolIconColor,
-    title: 'Image Tools',
-    description: 'Compress, resize, rotate, convert, watermark, and edit images, free and unlimited.',
-    newTab: true,
-  },
-  {
-    to: '/developers',
-    icon: Code2,
-    color: 'violet' as ToolIconColor,
-    title: 'Developer API',
-    description: 'Every tool on this site as a REST API, with a dashboard, keys, and webhooks.',
-    newTab: true,
-  },
+  { to: '/images', icon: Image, color: 'fuchsia' as ToolIconColor, key: 'discoveryImage', newTab: true },
+  { to: '/developers', icon: Code2, color: 'violet' as ToolIconColor, key: 'discoveryApi', newTab: true },
 ]
 
-const STEPS = [
-  { icon: Upload, color: 'sky' as ToolIconColor, title: 'Upload your file', body: 'Drag and drop a PDF or image, or click to browse. Nothing leaves your device until you choose a tool.' },
-  { icon: Settings2, color: 'amber' as ToolIconColor, title: 'Pick a tool', body: 'Choose from 35+ PDF and image tools and set any options the tool needs, like a page range or password.' },
-  { icon: Download, color: 'emerald' as ToolIconColor, title: 'Download the result', body: 'Your file is ready in seconds. Download it once, and the original is auto-deleted an hour later.' },
+const STEP_META: { icon: LucideIcon; color: ToolIconColor }[] = [
+  { icon: Upload, color: 'sky' },
+  { icon: Settings2, color: 'amber' },
+  { icon: Download, color: 'emerald' },
 ]
 
-const STATS: { icon: LucideIcon; label: string; body: string }[] = [
-  { icon: Sparkles, label: '35+ tools', body: 'PDF and image tools in one place' },
-  { icon: InfinityIcon, label: 'No limits', body: 'No signup, no watermark, no page caps' },
-  { icon: ShieldCheck, label: '1-hour auto-delete', body: 'Every file is permanently wiped after processing' },
-]
+const STAT_ICONS: LucideIcon[] = [Sparkles, InfinityIcon, ShieldCheck]
 
-const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: `Is ${APP_NAME} really free?`,
-    answer: `Yes. Every PDF and image tool on ${APP_NAME} is completely free, with no signup, no watermark, and no hidden page or file-size caps beyond fair-use limits. The site is funded by ads, not by charging you.`,
-  },
-  {
-    question: 'Do I need to create an account?',
-    answer: 'No. Every tool works instantly without registering. An account is only needed if you want to use the Developer API to integrate tools into your own product.',
-  },
-  {
-    question: 'What happens to the files I upload?',
-    answer: 'Your files are processed to run the tool you selected, then automatically and permanently deleted from our servers one hour later. We never read, sell, or share their contents.',
-  },
-  {
-    question: 'Is there a limit to how many files I can process?',
-    answer: "There's no limit on the number of tools you can run. Individual tools have generous fair-use limits on file size and requests per hour, to keep the service fast and usable for everyone.",
-  },
-  {
-    question: 'Can I use these tools on my phone?',
-    answer: 'Yes. Every tool works in any modern browser on desktop, tablet, or mobile, with no app to install.',
-  },
-  {
-    question: 'Can I use PDFHives tools in my own app?',
-    answer: 'Yes. The Developer API exposes every tool as a REST endpoint with a free tier, API keys, quotas, and webhooks, so you can integrate PDF and image processing directly into your own product.',
-  },
-  {
-    question: 'Is my file secure while it’s being processed?',
-    answer: 'Yes. Uploads are sent over an encrypted connection and processed in an isolated job, never viewed manually, shared with anyone, or used to train anything. The file is permanently deleted an hour after processing.',
-  },
-  {
-    question: 'Can I process multiple files at once?',
-    answer: 'Yes. Tools like Merge and JPG to PDF accept several files in one go, and the Batch Processing tool lets you run the same operation, such as compress, rotate, or watermark, across up to 20 files in a single request.',
-  },
-  {
-    question: 'What languages does PDFHives support?',
-    answer: 'The full interface is available in English, Urdu, Hindi, Arabic, Spanish, and French. Switch languages any time from the selector in the footer.',
-  },
-]
+interface Titled {
+  title: string
+  body?: string
+  description?: string
+  label?: string
+  q?: string
+  a?: string
+}
 
 const FILTER_KEYS: ('all' | (typeof CATEGORIES)[number])[] = ['all', ...CATEGORIES]
 
@@ -88,10 +39,18 @@ export function Home() {
   const { t } = useTranslation()
   usePageMeta(
     'Free PDF & Image Tools Online',
-    'Merge, split, compress, convert, and edit PDFs and images for free. No signup, no watermark, no file limits.',
+    'Merge, split, compress, convert, and edit PDFs and images for free. No signup, no watermark, no account needed.',
   )
   const [active, setActive] = useState<(typeof FILTER_KEYS)[number]>('all')
   const tools = toolsByCategory(active)
+
+  const list = (key: string): Titled[] => {
+    const value = t(`home.${key}`, { returnObjects: true })
+    return Array.isArray(value) ? (value as Titled[]) : []
+  }
+  const steps = list('steps')
+  const stats = list('stats')
+  const faqItems: FaqItem[] = list('faq').map((item) => ({ question: item.q ?? '', answer: item.a ?? '' }))
 
   return (
     <div>
@@ -145,10 +104,10 @@ export function Home() {
 
       <section className="mt-16">
         <h2 className="text-center text-3xl font-semibold" style={{ color: 'var(--text-h)' }}>
-          More from {APP_NAME}
+          {t('home.moreTitle')}
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-base" style={{ color: 'var(--text)' }}>
-          {APP_NAME} isn't just PDFs. A full image toolkit and a developer API live right alongside it.
+          {t('home.moreSubtitle')}
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -164,14 +123,14 @@ export function Home() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-lg font-semibold" style={{ color: 'var(--text-h)' }}>
-                    {card.title}
+                    {t(`home.${card.key}.title`)}
                   </h3>
                   {card.newTab && (
                     <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" style={{ color: 'var(--text)' }} />
                   )}
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text)' }}>
-                  {card.description}
+                  {t(`home.${card.key}.description`)}
                 </p>
               </div>
             </Link>
@@ -180,10 +139,10 @@ export function Home() {
       </section>
 
       <PromoBanner
-        eyebrow="Build with PDFHives"
-        title="Every tool on this page, as a REST API"
-        body="Automate merges, conversions, compression, and more in your own product with a free API key. No credit card required to get started."
-        ctaLabel="Get your API key"
+        eyebrow={t('home.promo.eyebrow')}
+        title={t('home.promo.title')}
+        body={t('home.promo.body')}
+        ctaLabel={t('home.promo.cta')}
         ctaTo="/developers"
         ctaNewTab
         icon={Code2}
@@ -196,14 +155,14 @@ export function Home() {
 
       <section className="mt-16">
         <h2 className="text-center text-3xl font-semibold" style={{ color: 'var(--text-h)' }}>
-          How it works
+          {t('home.howTitle')}
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-base" style={{ color: 'var(--text)' }}>
-          Three steps, no learning curve. Every tool on {APP_NAME} follows the same simple flow.
+          {t('home.howSubtitle')}
         </p>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <div key={step.title} className="relative rounded-2xl border p-6" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+          {steps.map((step, i) => (
+            <div key={i} className="relative rounded-2xl border p-6" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
               <span
                 className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold text-white"
                 style={{ background: 'var(--accent)' }}
@@ -211,7 +170,7 @@ export function Home() {
                 {i + 1}
               </span>
               <div className="mt-4">
-                <ToolIcon icon={step.icon} color={step.color} />
+                <ToolIcon icon={STEP_META[i]?.icon ?? Upload} color={STEP_META[i]?.color ?? 'sky'} />
               </div>
               <h3 className="mt-3 text-base font-semibold" style={{ color: 'var(--text-h)' }}>
                 {step.title}
@@ -239,27 +198,30 @@ export function Home() {
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-20" style={{ background: 'rgba(255,255,255,0.6)' }} />
 
         <div className="relative grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center px-4 py-6 text-center first:pt-0 sm:py-0">
+          {stats.map((stat, i) => {
+            const StatIcon = STAT_ICONS[i] ?? Sparkles
+            return (
+            <div key={i} className="flex flex-col items-center px-4 py-6 text-center first:pt-0 sm:py-0">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: 'rgba(255,255,255,0.15)' }}>
-                <stat.icon className="h-6 w-6 text-white" strokeWidth={1.75} />
+                <StatIcon className="h-6 w-6 text-white" strokeWidth={1.75} />
               </div>
               <p className="mt-3 text-2xl font-bold text-white">{stat.label}</p>
               <p className="mt-1 text-sm text-white/80">{stat.body}</p>
             </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 
       <section className="mt-16">
         <h2 className="text-center text-3xl font-semibold" style={{ color: 'var(--text-h)' }}>
-          Frequently asked questions
+          {t('home.faqTitle')}
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-base" style={{ color: 'var(--text)' }}>
-          Everything you need to know before you get started.
+          {t('home.faqSubtitle')}
         </p>
         <div className="mt-8">
-          <Faq items={FAQ_ITEMS} />
+          <Faq items={faqItems} />
         </div>
       </section>
     </div>

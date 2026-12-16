@@ -6,6 +6,7 @@ import { ProgressTracker } from '@/components/ProgressTracker'
 import { AdSlot } from '@/components/AdSlot'
 import { useJobStatus } from '@/hooks/useJobStatus'
 import { uploadMergeFiles } from '@/lib/api'
+import { apiErrorMessage } from '@/lib/errors'
 
 export function MergePdf() {
   const { t } = useTranslation()
@@ -26,8 +27,8 @@ export function MergePdf() {
     try {
       const id = await uploadMergeFiles(files)
       setJobId(id)
-    } catch {
-      setError(t('common.uploadFailed'))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('common.uploadFailed')))
     } finally {
       setSubmitting(false)
     }

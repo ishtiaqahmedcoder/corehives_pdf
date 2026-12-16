@@ -18,7 +18,12 @@ class SplitPdfJob extends BasePdfJob
 
         $outputRelativePath = "pdf-jobs/{$job->id}/output/split-pages.zip";
 
-        app(SplitService::class)->splitToZip($inputPath, $tempDir, $disk->path($outputRelativePath));
+        app(SplitService::class)->splitToZip(
+            $inputPath,
+            $tempDir,
+            $disk->path($outputRelativePath),
+            $job->options['pages'] ?? null
+        );
 
         $disk->deleteDirectory("pdf-jobs/{$job->id}/tmp-pages");
 

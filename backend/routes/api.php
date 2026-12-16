@@ -12,13 +12,13 @@ use Illuminate\Support\Facades\Route;
 
 // Internal (anonymous, web-tool) routes — IP-throttled, no account needed.
 Route::post('/tools/merge', [MergeController::class, 'store'])
-    ->middleware('throttle:20,60');
+    ->middleware('upload.throttle');
 
 Route::post('/tools/sign', [SignController::class, 'store'])
-    ->middleware('throttle:20,60');
+    ->middleware('upload.throttle');
 
 Route::post('/tools/html-to-image', [HtmlToImageController::class, 'store'])
-    ->middleware('throttle:20,60');
+    ->middleware('upload.throttle');
 
 Route::post('/tools/{tool}', [ToolController::class, 'store'])
     ->whereIn('tool', [
@@ -29,7 +29,7 @@ Route::post('/tools/{tool}', [ToolController::class, 'store'])
         'crop-image', 'convert-from-jpg', 'watermark-image', 'meme-generator', 'photo-editor',
         'upscale-image', 'remove-background', 'blur-face',
     ])
-    ->middleware('throttle:20,60');
+    ->middleware('upload.throttle');
 
 Route::get('/jobs/{id}', [JobStatusController::class, 'show']);
 

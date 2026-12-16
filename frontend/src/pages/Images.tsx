@@ -12,7 +12,7 @@ const FILTER_KEYS: ('all' | (typeof IMAGE_CATEGORIES)[number])[] = ['all', ...IM
 export function Images() {
   usePageMeta(
     'Free Image Tools Online',
-    'Compress, resize, crop, convert, watermark, and edit images for free. No signup, no watermark, no limits.',
+    'Compress, resize, crop, convert, watermark, and edit images for free. No signup, no watermark, no hidden fees.',
   )
   const [active, setActive] = useState<(typeof FILTER_KEYS)[number]>('all')
   const tools = imageToolsByCategory(active)
@@ -29,7 +29,7 @@ export function Images() {
           Every image tool you need. Free. Forever.
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed" style={{ color: 'var(--text)' }}>
-          No signup, no watermark, no limits. Just pick a tool and go.
+          No signup, no watermark, no hidden fees. Just pick a tool and go.
         </p>
         <p className="mx-auto mt-2 max-w-2xl text-xl leading-relaxed" style={{ color: 'var(--text)' }}>
           Compress, resize, crop, convert, and edit images, all in your browser, with no software to

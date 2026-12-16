@@ -8,7 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
+use App\Rules\StrongPassword;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -18,7 +18,7 @@ class AuthController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:190', 'unique:users,email'],
-            'password' => ['required', Password::min(8)],
+            'password' => ['required', new StrongPassword],
         ]);
 
         $user = User::create([
@@ -84,7 +84,7 @@ class AuthController extends Controller
 
         $validated = $request->validate([
             'current_password' => ['required', 'string'],
-            'password' => ['required', Password::min(8), 'confirmed'],
+            'password' => ['required', new StrongPassword, 'confirmed'],
         ]);
 
         if (! Hash::check($validated['current_password'], $user->password)) {

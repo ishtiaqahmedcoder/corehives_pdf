@@ -4,12 +4,12 @@ import { Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Lock } from 'lucide-re
 import { updatePassword } from '@/lib/developerApi'
 import { DashboardLayout } from '@/components/developers/DashboardLayout'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import { PasswordStrength, isStrongPassword } from '@/components/developers/PasswordStrength'
 
 function apiErrorMessage(err: unknown, fallback: string): string {
-  const message =
-    (err as { response?: { data?: { errors?: Record<string, string[]>; message?: string } } })?.response?.data?.errors?.current_password?.[0] ??
-    (err as { response?: { data?: { message?: string } } })?.response?.data?.message
-  return message ?? fallback
+  const data = (err as { response?: { data?: { errors?: Record<string, string[]>; message?: string } } })?.response?.data
+  const firstFieldError = data?.errors ? Object.values(data.errors)[0]?.[0] : undefined
+  return firstFieldError ?? data?.message ?? fallback
 }
 
 function PasswordField({
@@ -66,6 +66,10 @@ export function DashboardSecurity() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (!isStrongPassword(password)) {
+      setError('Please choose a stronger password that meets every requirement listed below the field.')
+      return
+    }
     if (password !== passwordConfirmation) {
       setError('New password and confirmation do not match.')
       return
@@ -98,7 +102,10 @@ export function DashboardSecurity() {
 
       <form onSubmit={handleSubmit} className="mt-6 max-w-md space-y-4 rounded-2xl border p-5" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
         <PasswordField label="Current password" value={currentPassword} onChange={setCurrentPassword} autoComplete="current-password" />
-        <PasswordField label="New password" value={password} onChange={setPassword} autoComplete="new-password" />
+        <div>
+          <PasswordField label="New password" value={password} onChange={setPassword} autoComplete="new-password" />
+          {password.length > 0 && <PasswordStrength password={password} />}
+        </div>
         <PasswordField label="Confirm new password" value={passwordConfirmation} onChange={setPasswordConfirmation} autoComplete="new-password" />
 
         <AnimatePresence>

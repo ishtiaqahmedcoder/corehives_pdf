@@ -7,6 +7,7 @@ import { AdSlot } from '@/components/AdSlot'
 import { useJobStatus } from '@/hooks/useJobStatus'
 import { uploadToolFiles } from '@/lib/api'
 import { renderPdfPage } from '@/lib/pdfThumbnails'
+import { apiErrorMessage } from '@/lib/errors'
 
 interface TextEdit {
   id: string
@@ -42,8 +43,8 @@ export function EditPdf() {
       const { dataUrl, pageCount: total } = await renderPdfPage(selected, page)
       setPageImage(dataUrl)
       setPageCount(total)
-    } catch {
-      setError(t('common.uploadFailed'))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('common.uploadFailed')))
     } finally {
       setLoadingPreview(false)
     }
@@ -101,8 +102,8 @@ export function EditPdf() {
         edits: JSON.stringify(elements.map(({ x, y, text, fontSize, color }) => ({ x, y, text, fontSize, color }))),
       })
       setJobId(id)
-    } catch {
-      setError(t('common.uploadFailed'))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('common.uploadFailed')))
     } finally {
       setSubmitting(false)
     }

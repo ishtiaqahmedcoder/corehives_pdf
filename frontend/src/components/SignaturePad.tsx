@@ -1,16 +1,21 @@
 import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { trimCanvas } from '@/lib/signature'
 
 export interface SignaturePadHandle {
   toBlob: () => Promise<Blob | null>
+  /** The drawing as a tightly-cropped canvas (transparent background), or null if empty. */
+  toCanvas: () => HTMLCanvasElement | null
   isEmpty: () => boolean
 }
 
 interface SignaturePadProps {
   onChange?: (hasContent: boolean) => void
+  /** Fired when a stroke finishes, so callers can refresh a preview. */
+  onStrokeEnd?: () => void
 }
 
-export function SignaturePad({ onChange, ref }: SignaturePadProps & { ref?: React.Ref<SignaturePadHandle> }) {
+export function SignaturePad({ onChange, onStrokeEnd, ref }: SignaturePadProps & { ref?: React.Ref<SignaturePadHandle> }) {
   const { t } = useTranslation()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
@@ -32,12 +37,18 @@ export function SignaturePad({ onChange, ref }: SignaturePadProps & { ref?: Reac
       new Promise((resolve) => {
         canvasRef.current?.toBlob((blob) => resolve(blob), 'image/png')
       }),
+    toCanvas: () => (canvasRef.current && hasContent.current ? trimCanvas(canvasRef.current) : null),
     isEmpty: () => !hasContent.current,
   }))
 
   function getPos(e: React.PointerEvent<HTMLCanvasElement>) {
-    const rect = canvasRef.current!.getBoundingClientRect()
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    const canvas = canvasRef.current!
+    const rect = canvas.getBoundingClientRect()
+    // The canvas is drawn at a fixed resolution but displayed at any CSS width.
+    return {
+      x: ((e.clientX - rect.left) * canvas.width) / rect.width,
+      y: ((e.clientY - rect.top) * canvas.height) / rect.height,
+    }
   }
 
   function start(e: React.PointerEvent<HTMLCanvasElement>) {
@@ -62,6 +73,7 @@ export function SignaturePad({ onChange, ref }: SignaturePadProps & { ref?: Reac
   }
 
   function end() {
+    if (drawing.current) onStrokeEnd?.()
     drawing.current = false
   }
 
@@ -85,7 +97,7 @@ export function SignaturePad({ onChange, ref }: SignaturePadProps & { ref?: Reac
           width={480}
           height={180}
           className="block w-full touch-none"
-          style={{ height: 180 }}
+          style={{ height: 'auto', aspectRatio: '480 / 180' }}
           onPointerDown={start}
           onPointerMove={move}
           onPointerUp={end}

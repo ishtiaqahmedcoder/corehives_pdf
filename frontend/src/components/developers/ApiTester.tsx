@@ -218,6 +218,7 @@ export function ApiTester({ schema, apiKey }: { schema: ApiToolSchema; apiKey: s
       <details className="mt-3">
         <summary className="cursor-pointer text-sm font-medium" style={{ color: 'var(--text-h)', opacity: 0.75 }}>
           Equivalent curl request
+          {apiKey.trim() && <span className="ml-2 text-xs font-normal opacity-60">(key hidden for safety)</span>}
         </summary>
         <pre
           className="mt-2 overflow-x-auto rounded-lg border p-3 font-mono text-[13px] leading-relaxed"
@@ -272,13 +273,20 @@ export function ApiTester({ schema, apiKey }: { schema: ApiToolSchema; apiKey: s
   )
 }
 
+/** Never print the full secret in a snippet people may screenshot or paste into tickets. */
+function maskKey(apiKey: string): string {
+  const key = apiKey.trim()
+  if (!key) return 'pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx'
+  return `${key.slice(0, 14)}${'•'.repeat(12)}`
+}
+
 function buildCurlPreview(
   schema: ApiToolSchema,
   apiKey: string,
   files: Record<string, FileList | null>,
   optionValues: Record<string, string>,
 ) {
-  const lines = [`curl -X POST https://corehives.com/api${schema.path} \\`, `  -H "Authorization: Bearer ${apiKey || 'pdfh_live_xxxxxxxxxxxxxxxxxxxxxxxx'}" \\`]
+  const lines = [`curl -X POST https://corehives.com/api${schema.path} \\`, `  -H "Authorization: Bearer ${maskKey(apiKey)}" \\`]
 
   schema.fileFields.forEach((field) => {
     const list = files[field.name]

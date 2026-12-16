@@ -7,6 +7,7 @@ import { ProgressTracker } from '@/components/ProgressTracker'
 import { AdSlot } from '@/components/AdSlot'
 import { useJobStatus } from '@/hooks/useJobStatus'
 import { uploadToolFiles } from '@/lib/api'
+import { apiErrorMessage } from '@/lib/errors'
 
 const BATCH_TOOLS = ['compress', 'rotate', 'watermark', 'page-numbers', 'crop', 'protect', 'unlock'] as const
 type BatchTool = (typeof BATCH_TOOLS)[number]
@@ -48,8 +49,8 @@ export function BatchProcessing() {
         tool_options: JSON.stringify(options),
       })
       setJobId(id)
-    } catch {
-      setError(t('common.uploadFailed'))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('common.uploadFailed')))
     } finally {
       setSubmitting(false)
     }

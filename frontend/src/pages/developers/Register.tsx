@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { User, Mail, Lock, Eye, EyeOff, Loader2, ArrowRight } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { AuthLayout } from '@/components/developers/AuthLayout'
+import { PasswordStrength, isStrongPassword } from '@/components/developers/PasswordStrength'
 
 export function DeveloperRegister() {
   const { register } = useAuth()
@@ -18,17 +19,18 @@ export function DeveloperRegister() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError(null)
+    if (!isStrongPassword(password)) {
+      setError('Please choose a stronger password that meets every requirement below.')
+      return
+    }
     setSubmitting(true)
     try {
       await register(name, email, password)
       navigate('/developers/dashboard')
     } catch (err: unknown) {
-      const message =
-        (err as { response?: { data?: { message?: string; errors?: Record<string, string[]> } } })?.response?.data
-          ?.errors?.email?.[0] ??
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-        'Could not create your account.'
-      setError(message)
+      const data = (err as { response?: { data?: { message?: string; errors?: Record<string, string[]> } } })?.response?.data
+      const firstFieldError = data?.errors ? Object.values(data.errors)[0]?.[0] : undefined
+      setError(firstFieldError ?? data?.message ?? 'Could not create your account.')
     } finally {
       setSubmitting(false)
     }
@@ -90,8 +92,7 @@ export function DeveloperRegister() {
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
-                minLength={8}
-                placeholder="Min. 8 characters"
+                placeholder="Create a strong password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded-xl border py-2.5 pl-9 pr-10 text-sm outline-none transition-colors focus:border-[var(--accent)]"
@@ -107,6 +108,7 @@ export function DeveloperRegister() {
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
+            {password.length > 0 && <PasswordStrength password={password} />}
           </div>
 
           {error && (

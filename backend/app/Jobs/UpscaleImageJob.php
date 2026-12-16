@@ -20,7 +20,11 @@ class UpscaleImageJob extends BasePdfJob
         $extension = $format === 'jpeg' ? 'jpg' : $format;
         $outputRelativePath = "pdf-jobs/{$job->id}/output/upscaled.{$extension}";
 
-        app(UpscaleImageService::class)->upscale($inputPath, $disk->path($outputRelativePath));
+        app(UpscaleImageService::class)->upscale(
+            $inputPath,
+            $disk->path($outputRelativePath),
+            fn (int $percent) => $this->updateProgress($job, 10 + (int) ($percent * 0.78))
+        );
 
         return [
             ['path' => $outputRelativePath, 'name' => "upscaled.{$extension}", 'mime' => "image/{$format}"],

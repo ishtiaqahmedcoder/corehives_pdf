@@ -12,5 +12,12 @@ class CompressImageService
         GdImage::save($image, $outputPath, $format, $quality);
 
         imagedestroy($image);
+
+        // Re-encoding an already-optimised image can make it larger. Never hand
+        // the user a bigger file than they uploaded: fall back to the original.
+        clearstatcache();
+        if (filesize($outputPath) >= filesize($inputPath)) {
+            copy($inputPath, $outputPath);
+        }
     }
 }

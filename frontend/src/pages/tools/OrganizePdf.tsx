@@ -17,6 +17,7 @@ import { AdSlot } from '@/components/AdSlot'
 import { useJobStatus } from '@/hooks/useJobStatus'
 import { uploadToolFiles } from '@/lib/api'
 import { renderPdfThumbnails } from '@/lib/pdfThumbnails'
+import { apiErrorMessage } from '@/lib/errors'
 
 interface PageItem {
   id: string
@@ -117,8 +118,8 @@ export function OrganizePdf() {
       const order = pages.map((p) => p.originalPage)
       const id = await uploadToolFiles('organize', [file], { order: JSON.stringify(order) })
       setJobId(id)
-    } catch {
-      setError(t('common.uploadFailed'))
+    } catch (err) {
+      setError(apiErrorMessage(err, t('common.uploadFailed')))
     } finally {
       setSubmitting(false)
     }

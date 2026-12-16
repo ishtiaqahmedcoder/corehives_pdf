@@ -16,35 +16,199 @@
   "home": {
     "title": "Every PDF tool you need. Free. Forever.",
     "subtitle": "No signup, no watermark, no page limits. Just pick a tool and go.",
-    "subtitleExtra": "Merge, split, compress, convert, and sign PDFs, all in your browser, with no software to install and no account required."
+    "subtitleExtra": "Merge, split, compress, convert, and sign PDFs, all in your browser, with no software to install and no account required.",
+    "moreTitle": "More from PDFHives",
+    "moreSubtitle": "PDFHives isn't just PDFs. A full image toolkit and a developer API live right alongside it.",
+    "discoveryImage": {
+      "title": "Image Tools",
+      "description": "Compress, resize, rotate, convert, watermark, and edit images for free."
+    },
+    "discoveryApi": {
+      "title": "Developer API",
+      "description": "Every tool on this site as a REST API, with a dashboard, keys, and webhooks."
+    },
+    "promo": {
+      "eyebrow": "Build with PDFHives",
+      "title": "Every tool on this page, as a REST API",
+      "body": "Automate merges, conversions, compression, and more in your own product with a free API key. No credit card required to get started.",
+      "cta": "Get your API key"
+    },
+    "howTitle": "How it works",
+    "howSubtitle": "Three steps, no learning curve. Every tool on PDFHives follows the same simple flow.",
+    "steps": [
+      {
+        "title": "Upload your file",
+        "body": "Drag and drop a PDF or image, or click to browse. Nothing leaves your device until you choose a tool."
+      },
+      {
+        "title": "Pick a tool",
+        "body": "Choose from 35+ PDF and image tools and set any options the tool needs, like a page range or password."
+      },
+      {
+        "title": "Download the result",
+        "body": "Your file is ready in seconds. Download it once, and the original is auto-deleted an hour later."
+      }
+    ],
+    "stats": [
+      {
+        "label": "35+ tools",
+        "body": "PDF and image tools in one place"
+      },
+      {
+        "label": "Free to use",
+        "body": "No signup, no watermark, up to 20 uploads an hour"
+      },
+      {
+        "label": "1-hour auto-delete",
+        "body": "Every file is permanently wiped after processing"
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faqSubtitle": "Everything you need to know before you get started.",
+    "faq": [
+      {
+        "q": "Is PDFHives really free?",
+        "a": "Yes. Every PDF and image tool on PDFHives is completely free, with no signup, no watermark, and no hidden caps beyond fair-use limits. The site is funded by ads, not by charging you."
+      },
+      {
+        "q": "Do I need to create an account?",
+        "a": "No. Every tool works instantly without registering. An account is only needed if you want to use the Developer API to integrate tools into your own product."
+      },
+      {
+        "q": "What happens to the files I upload?",
+        "a": "Your files are processed to run the tool you selected, then automatically and permanently deleted from our servers one hour later. We never read, sell, or share their contents."
+      },
+      {
+        "q": "Is there a limit to how many files I can process?",
+        "a": "Each visitor can make up to 20 uploads per hour, with files up to 50 MB each. These fair-use limits keep the service fast and usable for everyone."
+      },
+      {
+        "q": "Can I use these tools on my phone?",
+        "a": "Yes. Every tool works in any modern browser on desktop, tablet, or mobile, with no app to install."
+      },
+      {
+        "q": "Can I use PDFHives tools in my own app?",
+        "a": "Yes. The Developer API exposes every tool as a REST endpoint with a free tier, API keys, quotas, and webhooks, so you can integrate PDF and image processing directly into your own product."
+      },
+      {
+        "q": "Is my file secure while it's being processed?",
+        "a": "Yes. Uploads are sent over an encrypted connection and processed in an isolated job, never viewed manually, shared with anyone, or used to train anything. The file is permanently deleted an hour after processing."
+      },
+      {
+        "q": "Can I process multiple files at once?",
+        "a": "Yes. Tools like Merge and JPG to PDF accept several files in one go, and the Batch Processing tool lets you run the same operation, such as compress, rotate, or watermark, across up to 20 files in a single request."
+      },
+      {
+        "q": "What languages does PDFHives support?",
+        "a": "The full interface is available in English, Urdu, Hindi, Arabic, Spanish, and French. Switch languages any time from the selector in the footer."
+      }
+    ]
   },
   "tools": {
-    "merge": { "label": "Merge PDF", "description": "Combine multiple PDF files into a single document, in the exact order you choose, in seconds." },
-    "split": { "label": "Split PDF", "description": "Break a large PDF into separate single-page files, or a custom page range, downloaded as a ZIP." },
-    "remove-pages": { "label": "Remove Pages", "description": "Delete the pages you don't need and download a cleaner, shorter version of your PDF." },
-    "extract-pages": { "label": "Extract Pages", "description": "Pull out only the pages you need from a PDF and save them as a brand new file." },
-    "organize": { "label": "Organize PDF", "description": "Drag to reorder, rotate, or delete pages with a live visual preview before you save." },
-    "rotate": { "label": "Rotate PDF", "description": "Fix sideways or upside-down pages by rotating your whole PDF 90, 180, or 270 degrees." },
-    "compress": { "label": "Compress PDF", "description": "Shrink a large PDF down to a fraction of its size while keeping text and images sharp." },
-    "ocr": { "label": "OCR PDF", "description": "Run text recognition on scanned PDFs to make every page searchable, selectable, and copyable." },
-    "jpg-to-pdf": { "label": "JPG to PDF", "description": "Combine one or more JPG or PNG images into a single, print-ready PDF document." },
-    "pdf-to-word": { "label": "PDF to Word", "description": "Convert a PDF into an editable Word (.docx) file you can revise without retyping it." },
-    "pdf-to-ppt": { "label": "PDF to PowerPoint", "description": "Turn PDF pages into an editable PowerPoint (.pptx) presentation, one slide per page." },
-    "pdf-to-excel": { "label": "PDF to Excel", "description": "Pull tables and data out of a PDF straight into an editable Excel (.xlsx) spreadsheet." },
-    "pdf-to-markdown": { "label": "PDF to Markdown", "description": "Extract the text from a PDF and convert it into a clean, portable Markdown (.md) file." },
-    "word-to-pdf": { "label": "Word to PDF", "description": "Convert a Word document (.doc or .docx) into a polished, universally readable PDF." },
-    "ppt-to-pdf": { "label": "PowerPoint to PDF", "description": "Convert a PowerPoint slideshow (.ppt or .pptx) into a PDF that looks the same everywhere." },
-    "excel-to-pdf": { "label": "Excel to PDF", "description": "Convert an Excel spreadsheet (.xls or .xlsx) into a clean, print-ready PDF document." },
-    "watermark": { "label": "Add Watermark", "description": "Stamp custom text across every page of a PDF to mark it draft, confidential, or your own." },
-    "page-numbers": { "label": "Add Page Numbers", "description": "Automatically number every page of your PDF, ready to download in one click." },
-    "edit": { "label": "Edit PDF", "description": "Click anywhere on a page to add text, then download a PDF with your changes built in." },
-    "crop": { "label": "Crop PDF", "description": "Trim the margins and white space around every page to tighten up your PDF's layout." },
-    "sign": { "label": "Sign PDF", "description": "Draw or upload your signature and place it anywhere on a PDF, no printing required." },
-    "protect": { "label": "Protect PDF", "description": "Add a password to a PDF so only the people you trust can open and read it." },
-    "unlock": { "label": "Unlock PDF", "description": "Remove a password from a protected PDF once you have the right to access it." },
-    "batch": { "label": "Batch Processing", "description": "Run compress, rotate, watermark, and more across up to 20 files at once, free and unlimited." },
-    "privacy": { "label": "Auto-Delete Privacy", "description": "Every file you upload or download is permanently deleted from our servers one hour after processing." },
-    "urdu": { "label": "Urdu / Hindi Support", "description": "The full interface is available in Urdu and Hindi, not just English, for easier everyday use." }
+    "merge": {
+      "label": "Merge PDF",
+      "description": "Combine multiple PDF files into a single document, in the exact order you choose, in seconds."
+    },
+    "split": {
+      "label": "Split PDF",
+      "description": "Break a large PDF into separate single-page files, or a custom page range, downloaded as a ZIP."
+    },
+    "remove-pages": {
+      "label": "Remove Pages",
+      "description": "Delete the pages you don't need and download a cleaner, shorter version of your PDF."
+    },
+    "extract-pages": {
+      "label": "Extract Pages",
+      "description": "Pull out only the pages you need from a PDF and save them as a brand new file."
+    },
+    "organize": {
+      "label": "Organize PDF",
+      "description": "Drag to reorder, rotate, or delete pages with a live visual preview before you save."
+    },
+    "rotate": {
+      "label": "Rotate PDF",
+      "description": "Fix sideways or upside-down pages by rotating your whole PDF 90, 180, or 270 degrees."
+    },
+    "compress": {
+      "label": "Compress PDF",
+      "description": "Shrink a large PDF down to a fraction of its size while keeping text and images sharp."
+    },
+    "ocr": {
+      "label": "OCR PDF",
+      "description": "Run text recognition on scanned PDFs to make every page searchable, selectable, and copyable."
+    },
+    "jpg-to-pdf": {
+      "label": "JPG to PDF",
+      "description": "Combine one or more JPG or PNG images into a single, print-ready PDF document."
+    },
+    "pdf-to-word": {
+      "label": "PDF to Word",
+      "description": "Convert a PDF into an editable Word (.docx) file you can revise without retyping it."
+    },
+    "pdf-to-ppt": {
+      "label": "PDF to PowerPoint",
+      "description": "Turn PDF pages into an editable PowerPoint (.pptx) presentation, one slide per page."
+    },
+    "pdf-to-excel": {
+      "label": "PDF to Excel",
+      "description": "Pull tables and data out of a PDF straight into an editable Excel (.xlsx) spreadsheet."
+    },
+    "pdf-to-markdown": {
+      "label": "PDF to Markdown",
+      "description": "Extract the text from a PDF and convert it into a clean, portable Markdown (.md) file."
+    },
+    "word-to-pdf": {
+      "label": "Word to PDF",
+      "description": "Convert a Word document (.doc or .docx) into a polished, universally readable PDF."
+    },
+    "ppt-to-pdf": {
+      "label": "PowerPoint to PDF",
+      "description": "Convert a PowerPoint slideshow (.ppt or .pptx) into a PDF that looks the same everywhere."
+    },
+    "excel-to-pdf": {
+      "label": "Excel to PDF",
+      "description": "Convert an Excel spreadsheet (.xls or .xlsx) into a clean, print-ready PDF document."
+    },
+    "watermark": {
+      "label": "Add Watermark",
+      "description": "Stamp custom text across every page of a PDF to mark it draft, confidential, or your own."
+    },
+    "page-numbers": {
+      "label": "Add Page Numbers",
+      "description": "Automatically number every page of your PDF, ready to download in one click."
+    },
+    "edit": {
+      "label": "Edit PDF",
+      "description": "Click anywhere on a page to add text, then download a PDF with your changes built in."
+    },
+    "crop": {
+      "label": "Crop PDF",
+      "description": "Trim the margins and white space around every page to tighten up your PDF's layout."
+    },
+    "sign": {
+      "label": "Sign PDF",
+      "description": "Draw or upload your signature and place it anywhere on a PDF, no printing required."
+    },
+    "protect": {
+      "label": "Protect PDF",
+      "description": "Add a password to a PDF so only the people you trust can open and read it."
+    },
+    "unlock": {
+      "label": "Unlock PDF",
+      "description": "Remove a password from a protected PDF once you have the right to access it."
+    },
+    "batch": {
+      "label": "Batch Processing",
+      "description": "Run compress, rotate, watermark, and more across up to 20 files at once, free to use."
+    },
+    "privacy": {
+      "label": "Auto-Delete Privacy",
+      "description": "Every file you upload or download is permanently deleted from our servers one hour after processing."
+    },
+    "urdu": {
+      "label": "Urdu / Hindi Support",
+      "description": "The full interface is available in Urdu and Hindi, not just English, for easier everyday use."
+    }
   },
   "common": {
     "soon": "Soon",
@@ -85,7 +249,12 @@
     "rotate270": "90° counter-clockwise",
     "cropMarginsLabel": "Margins to trim (mm)",
     "cropHelper": "Leave a field empty or 0 to keep that side unchanged.",
-    "crop": { "top": "Top", "right": "Right", "bottom": "Bottom", "left": "Left" },
+    "crop": {
+      "top": "Top",
+      "right": "Right",
+      "bottom": "Bottom",
+      "left": "Left"
+    },
     "signaturePad": "Draw your signature",
     "clear": "Clear",
     "signHere": "Sign here",
@@ -97,7 +266,12 @@
     "addTextFirst": "Add at least one text element.",
     "clickToAddText": "Click anywhere on the page to add text",
     "clickToRemoveText": "Click to remove",
-    "selectToolLabel": "Choose a tool to apply"
+    "selectToolLabel": "Choose a tool to apply",
+    "dragDropImages": "Drag & drop images, or click to browse",
+    "dropHereImages": "Drop your images here",
+    "dragDropFiles": "Drag & drop files, or click to browse",
+    "dropHereFiles": "Drop your files here",
+    "statusExpired": "This file has expired"
   },
   "footer": {
     "tagline": "Free PDF tools, no signup, no watermark. A CoreHives product.",

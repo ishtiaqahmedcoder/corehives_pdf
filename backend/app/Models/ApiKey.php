@@ -66,6 +66,30 @@ class ApiKey extends Model
         return $this->files_used_this_period < $this->monthly_quota;
     }
 
+    public function quotaRemaining(): int
+    {
+        return max(0, $this->monthly_quota - $this->files_used_this_period);
+    }
+
+    /**
+     * Atomically consume $files units of quota. Returns false (and charges
+     * nothing) if that would exceed the monthly quota.
+     */
+    public function tryCharge(int $files): bool
+    {
+        $updated = static::query()
+            ->whereKey($this->getKey())
+            ->whereRaw('files_used_this_period + ? <= monthly_quota', [$files])
+            ->increment('files_used_this_period', $files);
+
+        if ($updated) {
+            $this->files_used_this_period += $files;
+            $this->syncOriginalAttribute('files_used_this_period');
+        }
+
+        return $updated > 0;
+    }
+
     public function isRevoked(): bool
     {
         return $this->revoked_at !== null;

@@ -15,34 +15,195 @@
   },
   "home": {
     "title": "Todas las herramientas PDF que necesitas. Gratis. Para siempre.",
-    "subtitle": "Sin registro, sin marca de agua, sin límite de páginas. Elige una herramienta y listo."
+    "subtitle": "Sin registro, sin marca de agua, sin límite de páginas. Elige una herramienta y listo.",
+    "moreTitle": "Más de PDFHives",
+    "moreSubtitle": "PDFHives no es solo PDF. Un completo conjunto de herramientas de imagen y una API para desarrolladores conviven a su lado.",
+    "discoveryImage": {
+      "title": "Herramientas de imagen",
+      "description": "Comprime, redimensiona, gira, convierte, añade marcas de agua y edita imágenes gratis."
+    },
+    "discoveryApi": {
+      "title": "API para desarrolladores",
+      "description": "Todas las herramientas del sitio como API REST, con panel, claves y webhooks."
+    },
+    "promo": {
+      "eyebrow": "Crea con PDFHives",
+      "title": "Todas las herramientas de esta página, como API REST",
+      "body": "Automatiza unión, conversión, compresión y más en tu propio producto con una clave API gratuita. No se necesita tarjeta de crédito para empezar.",
+      "cta": "Obtén tu clave API"
+    },
+    "howTitle": "Cómo funciona",
+    "howSubtitle": "Tres pasos, sin curva de aprendizaje. Todas las herramientas de PDFHives siguen el mismo flujo sencillo.",
+    "steps": [
+      {
+        "title": "Sube tu archivo",
+        "body": "Arrastra y suelta un PDF o una imagen, o haz clic para buscar. Nada sale de tu dispositivo hasta que elijas una herramienta."
+      },
+      {
+        "title": "Elige una herramienta",
+        "body": "Escoge entre más de 35 herramientas de PDF e imagen y ajusta las opciones que necesites, como un rango de páginas o una contraseña."
+      },
+      {
+        "title": "Descarga el resultado",
+        "body": "Tu archivo está listo en segundos. Descárgalo una vez y el original se elimina automáticamente una hora después."
+      }
+    ],
+    "stats": [
+      {
+        "label": "Más de 35 herramientas",
+        "body": "Herramientas de PDF e imagen en un solo lugar"
+      },
+      {
+        "label": "Uso gratuito",
+        "body": "Sin registro, sin marca de agua, hasta 20 subidas por hora"
+      },
+      {
+        "label": "Eliminación en 1 hora",
+        "body": "Cada archivo se borra de forma permanente tras el procesamiento"
+      }
+    ],
+    "faqTitle": "Preguntas frecuentes",
+    "faqSubtitle": "Todo lo que necesitas saber antes de empezar.",
+    "faq": [
+      {
+        "q": "¿PDFHives es realmente gratis?",
+        "a": "Sí. Todas las herramientas de PDF e imagen de PDFHives son totalmente gratuitas, sin registro, sin marca de agua y sin límites ocultos más allá del uso razonable. El sitio se financia con anuncios, no cobrándote a ti."
+      },
+      {
+        "q": "¿Necesito crear una cuenta?",
+        "a": "No. Todas las herramientas funcionan al instante sin registrarte. Solo necesitas una cuenta si quieres usar la API para desarrolladores e integrar las herramientas en tu producto."
+      },
+      {
+        "q": "¿Qué pasa con los archivos que subo?",
+        "a": "Tus archivos se procesan para ejecutar la herramienta elegida y después se eliminan de forma automática y permanente de nuestros servidores una hora más tarde. Nunca leemos, vendemos ni compartimos su contenido."
+      },
+      {
+        "q": "¿Hay un límite de archivos que puedo procesar?",
+        "a": "Cada visitante puede hacer hasta 20 subidas por hora, con archivos de hasta 50 MB cada uno. Estos límites de uso razonable mantienen el servicio rápido para todos."
+      },
+      {
+        "q": "¿Puedo usar estas herramientas en mi teléfono?",
+        "a": "Sí. Todas las herramientas funcionan en cualquier navegador moderno de escritorio, tableta o móvil, sin instalar ninguna aplicación."
+      },
+      {
+        "q": "¿Puedo usar las herramientas de PDFHives en mi propia aplicación?",
+        "a": "Sí. La API para desarrolladores ofrece cada herramienta como un endpoint REST con plan gratuito, claves API, cuotas y webhooks, para que integres el procesamiento de PDF e imágenes directamente en tu producto."
+      },
+      {
+        "q": "¿Es seguro mi archivo mientras se procesa?",
+        "a": "Sí. Las subidas se envían por una conexión cifrada y se procesan en una tarea aislada; nunca se revisan manualmente, no se comparten con nadie ni se usan para entrenar nada. El archivo se elimina de forma permanente una hora después de procesarse."
+      },
+      {
+        "q": "¿Puedo procesar varios archivos a la vez?",
+        "a": "Sí. Herramientas como Unir y JPG a PDF aceptan varios archivos de una vez, y el Procesamiento por lotes permite ejecutar la misma operación, como comprimir, girar o añadir marca de agua, en hasta 20 archivos en una sola solicitud."
+      },
+      {
+        "q": "¿Qué idiomas admite PDFHives?",
+        "a": "La interfaz completa está disponible en inglés, urdu, hindi, árabe, español y francés. Cambia de idioma en cualquier momento desde el selector del pie de página."
+      }
+    ]
   },
   "tools": {
-    "merge": { "label": "Unir PDF", "description": "Combina PDFs en el orden que elijas" },
-    "split": { "label": "Dividir PDF", "description": "Divide un PDF en archivos independientes" },
-    "remove-pages": { "label": "Eliminar páginas", "description": "Elimina las páginas que no necesitas" },
-    "extract-pages": { "label": "Extraer páginas", "description": "Extrae páginas específicas a un nuevo PDF" },
-    "organize": { "label": "Organizar PDF", "description": "Arrastra para reordenar, rotar o eliminar páginas" },
-    "rotate": { "label": "Rotar PDF", "description": "Corrige páginas torcidas o invertidas" },
-    "compress": { "label": "Comprimir PDF", "description": "Reduce el tamaño del archivo manteniendo la calidad" },
-    "ocr": { "label": "OCR de PDF", "description": "Convierte PDFs escaneados en texto buscable" },
-    "jpg-to-pdf": { "label": "JPG a PDF", "description": "Convierte imágenes en un PDF" },
-    "pdf-to-word": { "label": "PDF a Word", "description": "Convierte a un .docx editable" },
-    "pdf-to-ppt": { "label": "PDF a PowerPoint", "description": "Convierte a un .pptx editable" },
-    "pdf-to-excel": { "label": "PDF a Excel", "description": "Extrae tablas a una hoja de cálculo" },
-    "word-to-pdf": { "label": "Word a PDF", "description": "Convierte .docx a PDF" },
-    "ppt-to-pdf": { "label": "PowerPoint a PDF", "description": "Convierte .pptx a PDF" },
-    "excel-to-pdf": { "label": "Excel a PDF", "description": "Convierte .xlsx a PDF" },
-    "watermark": { "label": "Añadir marca de agua", "description": "Estampa texto o un logo en cada página" },
-    "page-numbers": { "label": "Añadir números de página", "description": "Numera las páginas automáticamente" },
-    "edit": { "label": "Editar PDF", "description": "Añade texto, formas y anotaciones" },
-    "crop": { "label": "Recortar PDF", "description": "Recorta márgenes y bordes de página" },
-    "sign": { "label": "Firmar PDF", "description": "Dibuja o sube tu firma" },
-    "protect": { "label": "Proteger PDF", "description": "Añade una contraseña a un PDF" },
-    "unlock": { "label": "Desbloquear PDF", "description": "Elimina la contraseña de un PDF" },
-    "batch": { "label": "Procesamiento por lotes", "description": "Ejecuta cualquier herramienta en muchos archivos a la vez. Gratis, sin límite" },
-    "privacy": { "label": "Privacidad de autoeliminación", "description": "Cada archivo se borra 1 hora después de procesarse" },
-    "urdu": { "label": "Soporte de urdu / hindi", "description": "Interfaz completa en tu idioma, no solo en inglés" }
+    "merge": {
+      "label": "Unir PDF",
+      "description": "Combina PDFs en el orden que elijas"
+    },
+    "split": {
+      "label": "Dividir PDF",
+      "description": "Divide un PDF en archivos independientes"
+    },
+    "remove-pages": {
+      "label": "Eliminar páginas",
+      "description": "Elimina las páginas que no necesitas"
+    },
+    "extract-pages": {
+      "label": "Extraer páginas",
+      "description": "Extrae páginas específicas a un nuevo PDF"
+    },
+    "organize": {
+      "label": "Organizar PDF",
+      "description": "Arrastra para reordenar, rotar o eliminar páginas"
+    },
+    "rotate": {
+      "label": "Rotar PDF",
+      "description": "Corrige páginas torcidas o invertidas"
+    },
+    "compress": {
+      "label": "Comprimir PDF",
+      "description": "Reduce el tamaño del archivo manteniendo la calidad"
+    },
+    "ocr": {
+      "label": "OCR de PDF",
+      "description": "Convierte PDFs escaneados en texto buscable"
+    },
+    "jpg-to-pdf": {
+      "label": "JPG a PDF",
+      "description": "Convierte imágenes en un PDF"
+    },
+    "pdf-to-word": {
+      "label": "PDF a Word",
+      "description": "Convierte a un .docx editable"
+    },
+    "pdf-to-ppt": {
+      "label": "PDF a PowerPoint",
+      "description": "Convierte a un .pptx editable"
+    },
+    "pdf-to-excel": {
+      "label": "PDF a Excel",
+      "description": "Extrae tablas a una hoja de cálculo"
+    },
+    "word-to-pdf": {
+      "label": "Word a PDF",
+      "description": "Convierte .docx a PDF"
+    },
+    "ppt-to-pdf": {
+      "label": "PowerPoint a PDF",
+      "description": "Convierte .pptx a PDF"
+    },
+    "excel-to-pdf": {
+      "label": "Excel a PDF",
+      "description": "Convierte .xlsx a PDF"
+    },
+    "watermark": {
+      "label": "Añadir marca de agua",
+      "description": "Estampa texto o un logo en cada página"
+    },
+    "page-numbers": {
+      "label": "Añadir números de página",
+      "description": "Numera las páginas automáticamente"
+    },
+    "edit": {
+      "label": "Editar PDF",
+      "description": "Añade texto, formas y anotaciones"
+    },
+    "crop": {
+      "label": "Recortar PDF",
+      "description": "Recorta márgenes y bordes de página"
+    },
+    "sign": {
+      "label": "Firmar PDF",
+      "description": "Dibuja o sube tu firma"
+    },
+    "protect": {
+      "label": "Proteger PDF",
+      "description": "Añade una contraseña a un PDF"
+    },
+    "unlock": {
+      "label": "Desbloquear PDF",
+      "description": "Elimina la contraseña de un PDF"
+    },
+    "batch": {
+      "label": "Procesamiento por lotes",
+      "description": "Ejecuta cualquier herramienta en muchos archivos a la vez. Gratis, sin límite"
+    },
+    "privacy": {
+      "label": "Privacidad de autoeliminación",
+      "description": "Cada archivo se borra 1 hora después de procesarse"
+    },
+    "urdu": {
+      "label": "Soporte de urdu / hindi",
+      "description": "Interfaz completa en tu idioma, no solo en inglés"
+    }
   },
   "common": {
     "soon": "Próximamente",
@@ -83,7 +244,12 @@
     "rotate270": "90° en sentido antihorario",
     "cropMarginsLabel": "Márgenes a recortar (mm)",
     "cropHelper": "Deja un campo vacío o en 0 para no cambiar ese lado.",
-    "crop": { "top": "Arriba", "right": "Derecha", "bottom": "Abajo", "left": "Izquierda" },
+    "crop": {
+      "top": "Arriba",
+      "right": "Derecha",
+      "bottom": "Abajo",
+      "left": "Izquierda"
+    },
     "signaturePad": "Dibuja tu firma",
     "clear": "Borrar",
     "signHere": "Firma aquí",
@@ -95,7 +261,12 @@
     "addTextFirst": "Añade al menos un elemento de texto.",
     "clickToAddText": "Haz clic en cualquier parte de la página para añadir texto",
     "clickToRemoveText": "Haz clic para eliminar",
-    "selectToolLabel": "Elige una herramienta para aplicar"
+    "selectToolLabel": "Elige una herramienta para aplicar",
+    "dragDropImages": "Arrastra y suelta imágenes, o haz clic para buscar",
+    "dropHereImages": "Suelta tus imágenes aquí",
+    "dragDropFiles": "Arrastra y suelta archivos, o haz clic para buscar",
+    "dropHereFiles": "Suelta tus archivos aquí",
+    "statusExpired": "Este archivo ha caducado"
   },
   "footer": {
     "tagline": "Herramientas PDF gratuitas, sin registro, sin marca de agua. Un producto de CoreHives.",

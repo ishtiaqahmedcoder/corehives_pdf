@@ -14,6 +14,8 @@ export interface PdfJob {
   error_message: string | null
   download_url: string | null
   expires_at: string | null
+  /** Set client-side when the server reports the job's files were already deleted. */
+  expired?: boolean
 }
 
 export async function uploadMergeFiles(files: File[]) {
@@ -33,11 +35,27 @@ export async function uploadToolFiles(tool: string, files: File[], options?: Rec
   return data.job_id
 }
 
-export async function uploadSignFiles(pdf: File, signature: Blob, page = 0) {
+export interface SignPlacement {
+  /** 1-based page number */
+  page: number
+  /** Left edge, as a 0-1 fraction of page width */
+  x: number
+  /** Top edge, as a 0-1 fraction of page height */
+  y: number
+  /** Signature width, as a 0-1 fraction of page width */
+  width: number
+}
+
+export async function uploadSignFiles(pdf: File, signature: Blob, placement?: SignPlacement) {
   const formData = new FormData()
   formData.append('pdf', pdf)
   formData.append('signature', signature, 'signature.png')
-  formData.append('page', String(page))
+  formData.append('page', String(placement?.page ?? 0))
+  if (placement) {
+    formData.append('x', String(placement.x))
+    formData.append('y', String(placement.y))
+    formData.append('width', String(placement.width))
+  }
 
   const { data } = await api.post<{ job_id: string }>('/tools/sign', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },

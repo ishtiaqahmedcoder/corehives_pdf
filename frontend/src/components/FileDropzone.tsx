@@ -1,14 +1,28 @@
-import { useCallback, type ReactNode } from 'react'
-import { useDropzone } from 'react-dropzone'
+import { useCallback, useState } from 'react'
+import { useDropzone, type FileRejection } from 'react-dropzone'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { HardDrive, Cloud } from 'lucide-react'
 
 interface FileDropzoneProps {
   files: File[]
   onFilesChange: (files: File[]) => void
   accept?: Record<string, string[]>
   multiple?: boolean
+}
+
+type DropKind = 'pdf' | 'image' | 'file'
+
+function kindOf(accept: Record<string, string[]>): DropKind {
+  const mimes = Object.keys(accept)
+  if (mimes.length > 0 && mimes.every((m) => m.startsWith('image/'))) return 'image'
+  if (mimes.length === 1 && mimes[0] === 'application/pdf') return 'pdf'
+  return 'file'
+}
+
+function acceptedLabel(accept: Record<string, string[]>): string {
+  return Array.from(new Set(Object.values(accept).flat()))
+    .map((ext) => ext.replace('.', '').toUpperCase())
+    .join(', ')
 }
 
 export function FileDropzone({
@@ -18,11 +32,31 @@ export function FileDropzone({
   multiple = true,
 }: FileDropzoneProps) {
   const { t } = useTranslation()
+  const [rejection, setRejection] = useState<string | null>(null)
+  const kind = kindOf(accept)
+
   const onDrop = useCallback(
-    (accepted: File[]) => {
-      onFilesChange(multiple ? [...files, ...accepted] : accepted)
+    (accepted: File[], rejected: FileRejection[]) => {
+      if (rejected.length > 0) {
+        const first = rejected[0]
+        const tooBig = first.errors.some((e) => e.code === 'too-many-files')
+        setRejection(
+          tooBig
+            ? t('common.tooManyFiles', 'Please add one file at a time for this tool.')
+            : t('common.unsupportedFile', {
+                defaultValue: '"{{name}}" is not a supported file type. This tool accepts: {{types}}.',
+                name: first.file.name,
+                types: acceptedLabel(accept),
+              }),
+        )
+      } else {
+        setRejection(null)
+      }
+      if (accepted.length > 0) {
+        onFilesChange(multiple ? [...files, ...accepted] : accepted)
+      }
     },
-    [files, multiple, onFilesChange],
+    [files, multiple, onFilesChange, accept, t],
   )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -30,6 +64,19 @@ export function FileDropzone({
     accept,
     multiple,
   })
+
+  const dragText =
+    kind === 'image'
+      ? t('common.dragDropImages', 'Drag & drop images, or click to browse')
+      : kind === 'pdf'
+        ? t('common.dragDrop')
+        : t('common.dragDropFiles', 'Drag & drop files, or click to browse')
+  const dropText =
+    kind === 'image'
+      ? t('common.dropHereImages', 'Drop your images here')
+      : kind === 'pdf'
+        ? t('common.dropHere')
+        : t('common.dropHereFiles', 'Drop your files here')
 
   function removeFile(index: number) {
     onFilesChange(files.filter((_, i) => i !== index))
@@ -66,20 +113,18 @@ export function FileDropzone({
           </svg>
         </motion.div>
         <p className="font-medium" style={{ color: 'var(--text-h)' }}>
-          {isDragActive ? t('common.dropHere') : t('common.dragDrop')}
+          {isDragActive ? dropText : dragText}
         </p>
         <p className="mt-1 text-sm" style={{ color: 'var(--text)' }}>
           {t('common.privacyNote')}
         </p>
-
-        <div
-          className="mt-5 flex items-center justify-center gap-3"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <CloudImportButton label="Google Drive" icon={<HardDrive className="h-3.5 w-3.5" />} tooltip={t('common.importFrom', { provider: 'Google Drive' })} />
-          <CloudImportButton label="Dropbox" icon={<Cloud className="h-3.5 w-3.5" />} tooltip={t('common.importFrom', { provider: 'Dropbox' })} />
-        </div>
       </div>
+
+      {rejection && (
+        <p role="alert" className="mt-3 text-left text-sm text-red-500">
+          {rejection}
+        </p>
+      )}
 
       {files.length > 0 && (
         <ul className="mt-4 space-y-2">
@@ -120,19 +165,3 @@ export function FileDropzone({
     </div>
   )
 }
-
-function CloudImportButton({ label, icon, tooltip }: { label: string; icon: ReactNode; tooltip: string }) {
-  return (
-    <button
-      type="button"
-      disabled
-      title={tooltip}
-      className="flex cursor-not-allowed items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium opacity-50"
-      style={{ borderColor: 'var(--border)', background: 'var(--surface)', color: 'var(--text-h)' }}
-    >
-      {icon}
-      {label}
-    </button>
-  )
-}
-

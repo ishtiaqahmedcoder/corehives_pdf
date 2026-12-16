@@ -24,7 +24,10 @@ class SignPdfJob extends BasePdfJob
             $disk->path($pdfFile->stored_path),
             $disk->path($signatureFile->stored_path),
             $pageNumber,
-            $disk->path($outputRelativePath)
+            $disk->path($outputRelativePath),
+            isset($job->options['x']) ? (float) $job->options['x'] : null,
+            isset($job->options['y']) ? (float) $job->options['y'] : null,
+            isset($job->options['width']) ? (float) $job->options['width'] : null,
         );
 
         return [

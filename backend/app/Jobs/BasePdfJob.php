@@ -60,11 +60,28 @@ abstract class BasePdfJob implements ShouldQueue
         } catch (Throwable $e) {
             $job->update([
                 'status' => 'failed',
-                'error_message' => $this->friendlyError(),
+                'error_message' => $this->errorFor($e),
             ]);
             report($e);
 
             $this->fireWebhook($job);
+        }
+    }
+
+    /**
+     * Called by the queue when the job dies outside handle()'s own try/catch
+     * (e.g. the worker killed it after its timeout). Without this the job
+     * would sit at "processing" forever and the user's progress bar would hang.
+     */
+    public function failed(Throwable $e): void
+    {
+        $job = PdfJob::find($this->pdfJobId);
+
+        if ($job && in_array($job->status, ['pending', 'processing'], true)) {
+            $job->update([
+                'status' => 'failed',
+                'error_message' => 'This took longer than expected and was stopped. Please try again, or try a smaller file.',
+            ]);
         }
     }
 
@@ -125,6 +142,12 @@ abstract class BasePdfJob implements ShouldQueue
     protected function updateProgress(PdfJob $job, int $progress): void
     {
         $job->update(['progress' => max(10, min($progress, 89))]);
+    }
+
+    /** Message shown to the user for a given failure; override to surface specific causes. */
+    protected function errorFor(Throwable $e): string
+    {
+        return $e instanceof \App\Exceptions\UserFacingException ? $e->getMessage() : $this->friendlyError();
     }
 
     protected function friendlyError(): string

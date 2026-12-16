@@ -10,9 +10,9 @@ use Symfony\Component\HttpFoundation\Response;
 class ApiKeyAuth
 {
     /**
-     * @param  string  $mode  "consume" (default) counts this request against
-     *                        the key's monthly quota — use for job-creation
-     *                        endpoints only. "read" just authenticates, for
+     * @param  string  $mode  "consume" (default) requires quota to remain
+     *                        (the controller charges it once the upload is
+     *                        valid) — use for job-creation endpoints only. "read" just authenticates, for
      *                        status/polling endpoints that shouldn't cost quota.
      */
     public function handle(Request $request, Closure $next, string $mode = 'consume'): Response
@@ -50,7 +50,8 @@ class ApiKeyAuth
                 ], 429);
             }
 
-            $apiKey->increment('files_used_this_period');
+            // Quota is charged by the controller after the upload passes
+            // validation (see ChargesApiKey), so rejected files cost nothing.
         }
 
         $apiKey->update(['last_used_at' => now()]);

@@ -23,9 +23,9 @@ export function ProgressTracker({ job }: ProgressTrackerProps) {
     >
       <div className="mb-3 flex items-center justify-between">
         <span className="font-medium" style={{ color: 'var(--text-h)' }}>
-          {statusLabel[job.status]}
+          {job.expired ? t('common.statusExpired', 'This file has expired') : statusLabel[job.status]}
         </span>
-        <span className="text-sm opacity-60">{job.progress}%</span>
+        {!job.expired && <span className="text-sm opacity-60">{job.progress}%</span>}
       </div>
 
       <div

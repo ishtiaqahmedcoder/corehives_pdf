@@ -90,7 +90,7 @@ export const TOOLS: Tool[] = [
   { slug: 'unlock', label: 'Unlock PDF', description: 'Remove a password from a protected PDF once you have the right to access it.', icon: Unlock, to: '/unlock', category: 'security', ready: true },
 
   // PDFHives exclusive
-  { slug: 'batch', label: 'Batch Processing', description: 'Run compress, rotate, watermark, and more across up to 20 files at once, free and unlimited.', icon: PackageOpen, to: '/batch', category: 'exclusive', ready: true },
+  { slug: 'batch', label: 'Batch Processing', description: 'Run compress, rotate, watermark, and more across up to 20 files at once, free to use.', icon: PackageOpen, to: '/batch', category: 'exclusive', ready: true },
   // Commented out for now, per user request (2026-08-20) — marketing/informational
   // cards rather than real tools. Re-enable by uncommenting if wanted back.
   // { slug: 'privacy', label: 'Auto-Delete Privacy', description: 'Every file you upload or download is permanently deleted from our servers one hour after processing.', icon: ShieldCheck, to: '/privacy', category: 'exclusive', ready: true },

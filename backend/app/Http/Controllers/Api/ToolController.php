@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Api\Concerns\ChargesApiKey;
 use App\Http\Controllers\Controller;
 use App\Jobs\BatchPdfJob;
 use App\Jobs\BlurFaceJob;
@@ -41,6 +42,8 @@ use Illuminate\Support\Str;
 
 class ToolController extends Controller
 {
+    use ChargesApiKey;
+
     /**
      * Registry of "simple" tools: one queued job, straightforward file validation.
      * Tools with bespoke upload handling (e.g. merge) keep their own controller.
@@ -109,6 +112,10 @@ class ToolController extends Controller
             'options' => ['sometimes', 'array'],
             'options.*' => ['nullable', 'string', 'max:8000'],
         ]);
+
+        if ($quotaError = $this->chargeApiKey($request, count($request->file('files')))) {
+            return $quotaError;
+        }
 
         $apiKey = $request->attributes->get('apiKey');
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Api\Concerns\ChargesApiKey;
 use App\Http\Controllers\Controller;
 use App\Jobs\MergePdfJob;
 use App\Models\PdfJob;
@@ -12,12 +13,18 @@ use Illuminate\Support\Str;
 
 class MergeController extends Controller
 {
+    use ChargesApiKey;
+
     public function store(Request $request): JsonResponse
     {
         $request->validate([
             'files' => ['required', 'array', 'min:2', 'max:20'],
             'files.*' => ['required', 'file', 'mimes:pdf', 'max:51200'],
         ]);
+
+        if ($quotaError = $this->chargeApiKey($request, count($request->file('files')))) {
+            return $quotaError;
+        }
 
         $apiKey = $request->attributes->get('apiKey');
 

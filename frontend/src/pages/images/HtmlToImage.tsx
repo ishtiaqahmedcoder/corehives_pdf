@@ -5,6 +5,7 @@ import { ProgressTracker } from '@/components/ProgressTracker'
 import { useJobStatus } from '@/hooks/useJobStatus'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { submitHtmlToImage } from '@/lib/api'
+import { apiErrorMessage } from '@/lib/errors'
 
 export function HtmlToImage() {
   usePageMeta('HTML to Image', 'Turn any web page into a JPG or PNG screenshot online for free.')
@@ -26,8 +27,8 @@ export function HtmlToImage() {
     try {
       const id = await submitHtmlToImage(url.trim(), format)
       setJobId(id)
-    } catch {
-      setError('Could not render this page. Please check the URL and try again.')
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Could not capture this page. Please check the URL and try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -56,7 +57,9 @@ export function HtmlToImage() {
                 Page URL
               </span>
               <input
-                type="url"
+                type="text"
+                inputMode="url"
+                autoComplete="url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com"
